@@ -1,0 +1,16 @@
+{
+  "name": "plant-motion-gs",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @plant-motion-gs/viewer dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "ai:pipeline": "python tools/ai_ply/run_pipeline.py"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  },
+  "version": "1.0.0"
+}

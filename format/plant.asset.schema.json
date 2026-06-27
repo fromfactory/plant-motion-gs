@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/plant-motion-gs/plant.asset.schema.json",
+  "title": "Plant Motion GS Asset Manifest",
+  "type": "object",
+  "required": [
+    "version",
+    "name",
+    "source",
+    "units",
+    "upAxis",
+    "organs",
+    "presets",
+    "render"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "splatsUri"
+      ],
+      "properties": {
+        "splatsUri": {
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "ply",
+            "spz",
+            "splat",
+            "ksplat",
+            "sog",
+            "rad",
+            "zip"
+          ]
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/$defs/vec3"
+            },
+            "rotationDeg": {
+              "$ref": "#/$defs/vec3"
+            },
+            "scale": {
+              "oneOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "$ref": "#/$defs/vec3"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "units": {
+      "enum": [
+        "meters",
+        "centimeters",
+        "millimeters",
+        "unknown"
+      ]
+    },
+    "upAxis": {
+      "enum": [
+        "y",
+        "z"
+      ]
+    },
+    "organs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/organ"
+      }
+    },
+    "presets": {
+      "type": "object"
+    },
+    "render": {
+      "type": "object"
+    },
+    "bounds": {
+      "type": "object"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "bindings": {
+      "type": "object",
+      "required": [
+        "uri",
+        "format"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "enum": [
+            "npz",
+            "bin",
+            "json"
+          ]
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "organ": {
+      "type": "object",
+      "required": [
+        "id",
+        "parentId",
+        "kind",
+        "name",
+        "bounds",
+        "motion"
+      ],
+      "properties": {
+        "id": {
+          "type": "integer"
+        },
+        "parentId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "stem",
+            "branch",
+            "leaf",
+            "flower",
+            "fruit",
+            "root",
+            "custom"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "bounds": {
+          "type": "object",
+          "required": [
+            "type",
+            "center",
+            "size"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "ellipsoid",
+                "box",
+                "capsule",
+                "cylinder"
+              ]
+            },
+            "center": {
+              "$ref": "#/$defs/vec3"
+            },
+            "size": {
+              "$ref": "#/$defs/vec3"
+            },
+            "softness": {
+              "type": "number"
+            },
+            "rotation": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "minItems": 4,
+              "maxItems": 4
+            }
+          }
+        },
+        "motion": {
+          "type": "object",
+          "required": [
+            "amplitude",
+            "frequency",
+            "phase",
+            "stiffness"
+          ],
+          "properties": {
+            "amplitude": {
+              "type": "number"
+            },
+            "frequency": {
+              "type": "number"
+            },
+            "phase": {
+              "type": "number"
+            },
+            "stiffness": {
+              "type": "number"
+            },
+            "direction": {
+              "$ref": "#/$defs/vec3"
+            },
+            "tipGain": {
+              "type": "number"
+            },
+            "turbulence": {
+              "type": "number"
+            },
+            "wiltDrop": {
+              "type": "number"
+            }
+          }
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "plant": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
